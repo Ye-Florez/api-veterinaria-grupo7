@@ -32,6 +32,13 @@ if render_host:
     ALLOWED_HOSTS.append(render_host)
     CSRF_TRUSTED_ORIGINS.append(f"https://{render_host}")
 
+# Desarrollo: permite iniciar sesión cuando Codespaces reenvía como localhost
+if DEBUG:
+    CSRF_TRUSTED_ORIGINS += [
+        "http://localhost:8000",
+        "http://127.0.0.1:8000",
+    ]
+
 # Codespaces: el puerto 8000 se publica en <nombre>-8000.<dominio>
 codespace = os.environ.get("CODESPACE_NAME")
 dominio_cs = os.environ.get("GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN")
@@ -60,6 +67,7 @@ INSTALLED_APPS = [
     "django_filters",
     "drf_spectacular",
     # Tus apps: agrégalas aquí
+    "clinica",
 ]
 
 MIDDLEWARE = [
