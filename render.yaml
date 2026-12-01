@@ -29,3 +29,7 @@ services:
         sync: false
       - key: DJANGO_SUPERUSER_PASSWORD
         sync: false
+      - key: FIREBASE_PROJECT_ID
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
