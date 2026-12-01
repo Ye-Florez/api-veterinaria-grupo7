@@ -3,6 +3,8 @@ from drf_spectacular.utils import extend_schema
 from rest_framework import status, viewsets
 from rest_framework.decorators import action
 from rest_framework.response import Response
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.views import APIView
 
 from .models import Cita, Mascota, Propietario
 from .serializers import CitaSerializer, MascotaSerializer, PropietarioSerializer
@@ -62,3 +64,11 @@ class CitaViewSet(viewsets.ModelViewSet):
         cita.estado = Cita.Estado.CANCELADA
         cita.save(update_fields=["estado"])
         return Response(self.get_serializer(cita).data)
+
+class YoView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    @extend_schema(responses={200: {"type": "object", "properties": {
+        "nombre": {"type": "string"}, "correo": {"type": "string"}}}})
+    def get(self, request):
+        return Response({"nombre": request.user.first_name, "correo": request.user.email})
