@@ -1,7 +1,21 @@
+from django.conf import settings
 from django.db import models
 
+class ConCreador(models.Model):
+    """Campo común: quién creó el registro. Lo llena la API con el usuario del token."""
 
-class Propietario(models.Model):
+    creado_por = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="+",
+    )
+
+    class Meta:
+        abstract = True
+
+class Propietario(ConCreador):
     nombre = models.CharField(max_length=100)
     documento = models.CharField(max_length=20, unique=True)
     telefono = models.CharField(max_length=20)
@@ -14,7 +28,7 @@ class Propietario(models.Model):
         return f"{self.nombre} ({self.documento})"
 
 
-class Mascota(models.Model):
+class Mascota(ConCreador):
     class Especie(models.TextChoices):
         PERRO = "perro", "Perro"
         GATO = "gato", "Gato"
@@ -38,7 +52,7 @@ class Mascota(models.Model):
         return f"{self.nombre} ({self.get_especie_display()})"
 
 
-class Cita(models.Model):
+class Cita(ConCreador):
     class Estado(models.TextChoices):
         PROGRAMADA = "programada", "Programada"
         ATENDIDA = "atendida", "Atendida"
