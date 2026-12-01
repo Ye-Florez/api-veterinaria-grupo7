@@ -4,13 +4,41 @@ from rest_framework import serializers
 from .models import Cita, Mascota, Propietario
 
 
-class PropietarioSerializer(serializers.ModelSerializer):
+class ConCreadorSerializer(serializers.ModelSerializer):
+    """Agrega quién creó el registro y si es de quien pregunta. Ambos de solo lectura."""
+
+    creado_por_nombre = serializers.SerializerMethodField()
+    es_mio = serializers.SerializerMethodField()
+
+    def get_creado_por_nombre(self, obj) -> str | None:
+        if obj.creado_por is None:
+            return None
+        return obj.creado_por.first_name or obj.creado_por.email
+
+    def get_es_mio(self, obj) -> bool:
+        request = self.context.get("request")
+        return bool(
+            request
+            and request.user.is_authenticated
+            and obj.creado_por_id == request.user.id
+        )
+
+
+class PropietarioSerializer(ConCreadorSerializer):
     class Meta:
         model = Propietario
-        fields = ["id", "nombre", "documento", "telefono", "correo"]
+        fields = [
+            "id",
+            "nombre",
+            "documento",
+            "telefono",
+            "correo",
+            "creado_por_nombre",
+            "es_mio",
+        ]
 
 
-class MascotaSerializer(serializers.ModelSerializer):
+class MascotaSerializer(ConCreadorSerializer):
     propietario_nombre = serializers.CharField(source="propietario.nombre", read_only=True)
 
     class Meta:
@@ -23,6 +51,8 @@ class MascotaSerializer(serializers.ModelSerializer):
             "fecha_nacimiento",
             "propietario",
             "propietario_nombre",
+            "creado_por_nombre",
+            "es_mio",
         ]
 
     def validate_fecha_nacimiento(self, value):
@@ -31,7 +61,7 @@ class MascotaSerializer(serializers.ModelSerializer):
         return value
 
 
-class CitaSerializer(serializers.ModelSerializer):
+class CitaSerializer(ConCreadorSerializer):
     mascota_nombre = serializers.CharField(source="mascota.nombre", read_only=True)
 
     class Meta:
@@ -44,6 +74,8 @@ class CitaSerializer(serializers.ModelSerializer):
             "motivo",
             "estado",
             "costo",
+            "creado_por_nombre",
+            "es_mio",
         ]
         read_only_fields = ["estado"]
 
