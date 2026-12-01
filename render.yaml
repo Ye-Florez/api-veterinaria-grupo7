@@ -8,9 +8,10 @@ databases:
 
 services:
   - type: web
-    name: api-drf
+    name: api-veterinaria-grupo7
     runtime: python
     plan: free
+    rootDir: backend
     buildCommand: "bash build.sh"
     startCommand: "python -m gunicorn config.wsgi:application"
     envVars:

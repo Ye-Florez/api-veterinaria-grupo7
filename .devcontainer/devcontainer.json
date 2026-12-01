@@ -1,10 +1,14 @@
 {
-  "name": "API con Django REST Framework",
+  "name": "Clínica veterinaria: Django + React",
   "image": "mcr.microsoft.com/devcontainers/python:3.13",
-  "postCreateCommand": "pip install -r requirements.txt && python manage.py migrate",
-  "forwardPorts": [8000],
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "22" }
+  },
+  "postCreateCommand": "cd backend && pip install -r requirements.txt && python manage.py migrate",
+  "forwardPorts": [8000, 5173],
   "portsAttributes": {
-    "8000": { "label": "Django", "onAutoForward": "notify" }
+    "8000": { "label": "Django", "onAutoForward": "notify" },
+    "5173": { "label": "React", "onAutoForward": "notify" }
   },
   "customizations": {
     "vscode": {
