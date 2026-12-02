@@ -1,0 +1,15 @@
+meta {
+  name: 10 Cancelar cita
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{base}}/api/citas/1/cancelar/
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

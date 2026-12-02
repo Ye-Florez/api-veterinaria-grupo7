@@ -1,0 +1,11 @@
+meta {
+  name: 07 Listar citas con filtros
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{base}}/api/citas/?estado=programada&search=vacuna&ordering=-costo
+  body: none
+  auth: none
+}

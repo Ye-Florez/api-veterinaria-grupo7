@@ -1,0 +1,15 @@
+meta {
+  name: 04 Quien soy
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{base}}/api/yo/
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

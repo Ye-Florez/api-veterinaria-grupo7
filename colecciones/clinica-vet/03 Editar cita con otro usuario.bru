@@ -1,0 +1,21 @@
+meta {
+  name: 03 Editar cita con otro usuario
+  type: http
+  seq: 3
+}
+
+patch {
+  url: {{base}}/api/citas/1/
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token2}}
+}
+
+body:json {
+  {
+    "motivo": "Cambio de otra persona"
+  }
+}

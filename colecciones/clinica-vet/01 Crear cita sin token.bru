@@ -1,0 +1,19 @@
+meta {
+  name: 01 Crear cita sin token
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{base}}/api/citas/
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "mascota": 1,
+    "fecha_hora": "2027-01-15T09:00",
+    "motivo": "Vacuna anual"
+  }
+}
