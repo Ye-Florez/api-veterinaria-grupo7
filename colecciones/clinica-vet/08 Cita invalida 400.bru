@@ -1,0 +1,24 @@
+meta {
+  name: 08 Cita invalida 400
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{base}}/api/citas/
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "mascota": 1,
+    "fecha_hora": "2027-01-16T09:00",
+    "motivo": "Control",
+    "costo": -500
+  }
+}
