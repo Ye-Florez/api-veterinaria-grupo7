@@ -57,12 +57,16 @@ export default function DetalleCita() {
   if (!cita) return <Cargando texto="Cargando la cita…" />
 
   return (
-    <section className="tarjeta">
-      <p className="migas">
-        <Link to="/">Citas</Link> / Cita #{cita.id}
-      </p>
-      <h1>{cita.motivo}</h1>
-      <span className={`insignia insignia-${cita.estado}`}>{ESTADOS[cita.estado]}</span>
+    <section className={`tarjeta tarjeta-angosta tarjeta-estado cita-${cita.estado}`}>
+      <div className="cabecera-pagina">
+        <p className="migas">
+          <Link to="/">Citas</Link> / Cita #{cita.id}
+        </p>
+        <h1>{cita.motivo}</h1>
+        <p>
+          <span className={`insignia insignia-${cita.estado}`}>{ESTADOS[cita.estado]}</span>
+        </p>
+      </div>
 
       <dl className="datos">
         <dt>Mascota</dt>
@@ -84,7 +88,7 @@ export default function DetalleCita() {
       )}
 
       {cita.es_mio && (
-        <div className="acciones">
+        <div className="acciones pie-tarjeta">
           <Link to={`/citas/${cita.id}/editar`} className="boton boton-secundario">
             Editar
           </Link>

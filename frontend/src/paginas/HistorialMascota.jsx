@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router'
 import { api } from '../api'
 import { Cargando, ErrorMensaje, Vacio } from '../componentes/Estado'
 import { useAuth } from '../context/AuthContext'
-import { ESTADOS, fechaHora, pesos } from '../formato'
+import { ESTADOS, dia, fechaHora, hora, pesos } from '../formato'
 
 export default function HistorialMascota() {
   const { id } = useParams() 
@@ -47,13 +47,14 @@ export default function HistorialMascota() {
 
   return (
     <section>
-      <p className="migas">
-        <Link to="/">Citas</Link> / Historial
-      </p>
-      <h1>Historial de {mascota.nombre}</h1>
-      <p className="nota">
-        Dueño: {mascota.propietario_nombre} · {citas.length} citas
-      </p>
+      <div className="cabecera-pagina">
+        <p className="migas">
+          <Link to="/">Citas</Link> / Historial
+        </p>
+        <h1>Historial de {mascota.nombre}</h1>
+        <p className="nota">Dueño: {mascota.propietario_nombre}</p>
+        <p className="nota">{citas.length === 1 ? '1 cita' : `${citas.length} citas`}</p>
+      </div>
 
       {aviso && (
         <p className="aviso aviso-error" role="alert">
@@ -64,28 +65,35 @@ export default function HistorialMascota() {
       {citas.length === 0 ? (
         <Vacio titulo="Sin citas" texto="Esta mascota todavía no tiene citas." />
       ) : (
-        <ul className="lista">
+        <ul className="agenda">
           {citas.map((cita) => (
-            <li key={cita.id} className="fila">
-              <div>
-                <Link to={`/citas/${cita.id}`} className="fila-titulo">
-                  {cita.motivo}
-                </Link>
-                <p className="fila-detalle">
-                  {fechaHora(cita.fecha_hora)} · {pesos(cita.costo)}
+            <li key={cita.id} className={`cita cita-${cita.estado}`}>
+              <time className="cita-hora" dateTime={cita.fecha_hora} title={fechaHora(cita.fecha_hora)}>
+                <span className="cita-reloj">{hora(cita.fecha_hora)}</span>
+                <span className="cita-dia">{dia(cita.fecha_hora, { conAnio: true })}</span>
+              </time>
+              <div className="cita-cuerpo">
+                <p className="cita-titulo">
+                  <Link to={`/citas/${cita.id}`}>{cita.motivo}</Link>
+                </p>
+                <p className="cita-pie">
+                  <span className={`insignia insignia-${cita.estado}`}>{ESTADOS[cita.estado]}</span>
+                  <span className="nota">Creada por {cita.creado_por_nombre ?? 'otra persona'}</span>
                 </p>
               </div>
-              <span className={`insignia insignia-${cita.estado}`}>{ESTADOS[cita.estado]}</span>
-              <div className="acciones">
+              <div className="cita-lado">
+                <p className="cita-costo">{pesos(cita.costo)}</p>
                 {cita.estado === 'programada' && cita.es_mio && (
-                  <button
-                    type="button"
-                    className="boton boton-secundario"
-                    onClick={() => cancelar(cita)}
-                    disabled={cancelando === cita.id}
-                  >
-                    {cancelando === cita.id ? 'Cancelando…' : 'Cancelar'}
-                  </button>
+                  <div className="acciones">
+                    <button
+                      type="button"
+                      className="boton boton-secundario boton-chico"
+                      onClick={() => cancelar(cita)}
+                      disabled={cancelando === cita.id}
+                    >
+                      {cancelando === cita.id ? 'Cancelando…' : 'Cancelar'}
+                    </button>
+                  </div>
                 )}
               </div>
             </li>

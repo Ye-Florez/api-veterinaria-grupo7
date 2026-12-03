@@ -15,7 +15,7 @@ export default function Encabezado() {
       <Link to="/" className="marca">
         Clínica veterinaria
       </Link>
-      <nav className="nav">
+      <nav className="nav" aria-label="Principal">
         <NavLink to="/" end>
           Citas
         </NavLink>
@@ -24,11 +24,15 @@ export default function Encabezado() {
       <div className="sesion">
         {cargando ? null : usuario ? (
           <>
-            {usuario.photoURL && (
-              <img src={usuario.photoURL} alt="" className="avatar" referrerPolicy="no-referrer" />
-            )}
-            <span className="nombre">{usuario.displayName}</span>
-            <button type="button" className="boton boton-secundario" onClick={cerrarSesion}>
+            <span className="usuario">
+              {usuario.photoURL && (
+                <img src={usuario.photoURL} alt="" className="avatar" referrerPolicy="no-referrer" />
+              )}
+              <span className="nombre" title={usuario.displayName}>
+                {usuario.displayName}
+              </span>
+            </span>
+            <button type="button" className="boton boton-secundario boton-chico" onClick={cerrarSesion}>
               Salir
             </button>
           </>

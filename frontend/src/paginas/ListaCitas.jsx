@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router'
 import { api } from '../api'
 import { Cargando, ErrorMensaje, Vacio } from '../componentes/Estado'
 import { useAuth } from '../context/AuthContext'
-import { ESTADOS, fechaHora, pesos } from '../formato'
+import { ESTADOS, dia, fechaHora, hora, pesos } from '../formato'
 
 const POR_PAGINA = 10 // igual que PAGE_SIZE en Django
 
@@ -77,16 +77,16 @@ export default function ListaCitas() {
           cambiar({ search: texto.trim() })
         }}
       >
-        <label>
+        <label className="filtro-buscar">
           Buscar
           <input
             type="search"
             value={texto}
             onChange={(e) => setTexto(e.target.value)}
-            placeholder="Motivo o nombre de la mascota"
+            placeholder="Motivo o mascota"
           />
         </label>
-        <label>
+        <label className="filtro-estado">
           Estado
           <select value={estado} onChange={(e) => cambiar({ estado: e.target.value })}>
             <option value="">Todos</option>
@@ -97,7 +97,7 @@ export default function ListaCitas() {
             ))}
           </select>
         </label>
-        <label>
+        <label className="filtro-orden">
           Ordenar por
           <select value={orden} onChange={(e) => cambiar({ ordering: e.target.value })}>
             <option value="">Fecha (próximas primero)</option>
@@ -125,58 +125,69 @@ export default function ListaCitas() {
         <Vacio titulo="Sin resultados" texto="Ninguna cita coincide con tu búsqueda." />
       ) : (
         <>
-          <ul className="lista">
+          <ul className="agenda">
             {datos.results.map((cita) => (
-              <li key={cita.id} className="fila">
-                <div>
-                  <Link to={`/citas/${cita.id}`} className="fila-titulo">
-                    {cita.motivo}
-                  </Link>
-                  <p className="fila-detalle">
-                    <Link to={`/mascotas/${cita.mascota}/historial`}>{cita.mascota_nombre}</Link> ·{' '}
-                    {fechaHora(cita.fecha_hora)} · {pesos(cita.costo)}
+              <li key={cita.id} className={`cita cita-${cita.estado}`}>
+                <time className="cita-hora" dateTime={cita.fecha_hora} title={fechaHora(cita.fecha_hora)}>
+                  <span className="cita-reloj">{hora(cita.fecha_hora)}</span>
+                  <span className="cita-dia">{dia(cita.fecha_hora)}</span>
+                </time>
+                <div className="cita-cuerpo">
+                  <p className="cita-mascota">
+                    <Link to={`/mascotas/${cita.mascota}/historial`}>{cita.mascota_nombre}</Link>
+                  </p>
+                  <p className="cita-motivo">
+                    <Link to={`/citas/${cita.id}`}>{cita.motivo}</Link>
+                  </p>
+                  <p className="cita-pie">
+                    <span className={`insignia insignia-${cita.estado}`}>{ESTADOS[cita.estado]}</span>
+                    <span className="nota">Creada por {cita.creado_por_nombre ?? 'otra persona'}</span>
                   </p>
                 </div>
-                <span className={`insignia insignia-${cita.estado}`}>{ESTADOS[cita.estado]}</span>
-                <div className="acciones">
+                <div className="cita-lado">
+                  <p className="cita-costo">{pesos(cita.costo)}</p>
                   {cita.es_mio ? (
-                    <>
-                      <Link to={`/citas/${cita.id}/editar`} className="boton boton-secundario">
+                    <div className="acciones">
+                      <Link to={`/citas/${cita.id}/editar`} className="boton boton-secundario boton-chico">
                         Editar
                       </Link>
-                      <button type="button" className="boton boton-peligro" onClick={() => borrar(cita)}>
+                      <button
+                        type="button"
+                        className="boton boton-peligro boton-chico"
+                        onClick={() => borrar(cita)}
+                      >
                         Borrar
                       </button>
-                    </>
-                  ) : (
-                    <span className="nota">Creada por {cita.creado_por_nombre ?? 'otra persona'}</span>
-                  )}
+                    </div>
+                  ) : null}
                 </div>
               </li>
             ))}
           </ul>
 
           <nav className="paginacion" aria-label="Paginación">
-            <span>{datos.count} resultados</span>
-            <button
-              type="button"
-              className="boton boton-secundario"
-              disabled={!datos.previous}
-              onClick={() => cambiar({ page: String(pagina - 1) })}
-            >
-              ‹ Anterior
-            </button>
-            <span>
-              Página {pagina} de {totalPaginas}
-            </span>
-            <button
-              type="button"
-              className="boton boton-secundario"
-              disabled={!datos.next}
-              onClick={() => cambiar({ page: String(pagina + 1) })}
-            >
-              Siguiente ›
-            </button>
+            <span>{datos.count === 1 ? '1 cita' : `${datos.count} citas`}</span>
+            <div className="paginacion-controles">
+              <button
+                type="button"
+                className="boton boton-secundario"
+                disabled={!datos.previous}
+                onClick={() => cambiar({ page: String(pagina - 1) })}
+              >
+                ‹ Anterior
+              </button>
+              <span>
+                Página {pagina} de {totalPaginas}
+              </span>
+              <button
+                type="button"
+                className="boton boton-secundario"
+                disabled={!datos.next}
+                onClick={() => cambiar({ page: String(pagina + 1) })}
+              >
+                Siguiente ›
+              </button>
+            </div>
           </nav>
         </>
       )}
