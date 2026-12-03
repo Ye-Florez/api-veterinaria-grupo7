@@ -92,8 +92,10 @@ export default function FormularioCita() {
     )
 
   return (
-    <section className="tarjeta">
-      <h1>{editando ? 'Editar cita' : 'Nueva cita'}</h1>
+    <section className="tarjeta tarjeta-angosta">
+      <div className="cabecera-pagina">
+        <h1>{editando ? 'Editar cita' : 'Nueva cita'}</h1>
+      </div>
 
       {aviso && (
         <p className="aviso aviso-error" role="alert">
@@ -156,7 +158,7 @@ export default function FormularioCita() {
         />
         {errorDe('costo')}
 
-        <div className="acciones">
+        <div className="acciones pie-tarjeta">
           <button type="submit" className="boton" disabled={guardando}>
             {guardando ? 'Guardando…' : 'Guardar'}
           </button>
