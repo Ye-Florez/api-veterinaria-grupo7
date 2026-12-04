@@ -1,15 +1,9 @@
 # Evidencias
 
-Guarda aquí tus capturas de pantalla, con estos nombres. En todas debe verse la URL de tu API en Render (la que termina en `onrender.com`).
 
-| Archivo | Qué debe mostrar |
+| Archivo | Qué muestra |
 |---|---|
-| `01-raiz.png` | `GET /api/` con la lista de tus recursos |
-| `02-lista-paginada.png` | una lista con `count`, `next`, `previous` y `results` |
-| `03-filtro-busqueda-orden.png` | una petición con filtro, búsqueda u orden en la URL y su resultado |
-| `04-crear-201.png` | un POST válido que responde 201 |
-| `05-validacion-400.png` | un POST que rompe una regla de tu variante y el error que devuelve |
-| `06-action.png` | una de tus `@action` funcionando |
-| `07-swagger.png` | tu documentación en `/api/docs/` |
+| `01-sin-token-401.png` | Un `POST` sin token y su respuesta 401 |
+| `02-con-token-201.png` | El mismo `POST` con el token de un integrante y su respuesta 201 |
+| `03-otro-usuario-403.png` | Un `PATCH` o `DELETE` sobre ese registro con el token de oro integrante y su respuesta 403 |
 
-Puedes usar `.png` o `.jpg`. Lo que importa es que el nombre empiece por el número.
